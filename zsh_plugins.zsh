@@ -113,17 +113,7 @@ elif [[ $TERM_PROGRAM = "iTerm.app" ]]; then
 	source "$ZPLUGDIR/iTerm2-shell-integration/shell_integration/zsh"
 fi
 
-if [[ "${TTY[1,9]}" == "/dev/pts/" ]]; then
-	# To customize prompt, run `p10k configure` or edit $ZDOTDIR/p10k.zsh.
-	source $ZPLUGDIR/powerlevel10k/powerlevel10k.zsh-theme
-	source $ZDOTDIR/.p10k.zsh
-	# Apply custom colors if present, otherwise fall back to p10k's basic defaults.
-	if [[ -r "$ZDOTDIR/.p10k.colors.zsh" ]]; then
-		source $ZDOTDIR/.p10k.colors.zsh
-	fi
-else # init a basic prompt for tty sessions
-	export PROMPT='[%n@%m %~]%(!.#.$) '
-fi
+export PROMPT='%n@%m:%~%# '
 
 TRAPUSR1() {
   local colors_file="$ZDOTDIR/.p10k.colors.zsh"

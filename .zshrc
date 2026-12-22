@@ -4,6 +4,7 @@
 
 # make paths unique
 # see: https://stackoverflow.com/a/68631155
+alias rm='/usr/bin/rm'
 typeset -U PATH FPATH path fpath
 
 # https://unix.stackexchange.com/a/12108
@@ -125,10 +126,10 @@ fi
 
 if [[ -n "$TRASH_CMD" ]]; then
 	alias del="$TRASH_CMD"
-	alias rm='echo "Use del, or the full path, i.e. $(whence -p rm)" && false'
 fi
 
 # mise — dev tool + CLI version manager (manages ffuf/nuclei/subfinder/trufflehog etc.)
 # shims on PATH instead of `mise activate`: no per-prompt hook, also works in non-interactive contexts
 export PATH="$HOME/.local/share/mise/shims:$PATH"
 alias agy='antigravity'  # mise-managed Antigravity CLI (was AUR /usr/bin/agy)
+PROMPT='%n@%m:%~%# '
